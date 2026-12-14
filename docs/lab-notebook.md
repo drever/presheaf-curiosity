@@ -907,3 +907,30 @@ mux16 file parts (intact, decomposed against plain): one representative 761 bits
 2. The two approaches see different things. Barrel shifters, where gluing beat its rewiring by 11-15 points (section 17), give the decomposition almost nothing (0.0-0.2%): their slices are almost all different (at most pairs share a shape). Wide multiplexers give gluing little and the decomposition up to a third of the file, wherever synthesis left the slices identical.
 3. The rewired control removes the saving completely (0.0-0.6%), and the global shuffle removes it wherever it breaks the classes, as the class check predicted.
 4. In the presheaf view the decomposition is the product read directly: one representative slice times the set of output bits, glued along attachment tables. The saving is real and controlled, but so far it is only the repeated interior. Whether the attachments themselves (the select-line structure) hold more needs an attachment model that can see the pairing.
+
+## 22. Related work: higher-order compression (14 December 2026)
+
+No new measurement. Prompted by Furuya and Kida, "Compaction of Church numerals for higher-order compression" (arXiv 1706.10061, 2017), which J. D. brought in with the question whether the exponential object as "pattern with a hole" has been tried before. It has, for strings and trees, and this line of work is the closest prior art to E2b and E3 that we know of.
+
+**The line of work.**
+* Kobayashi, Matsuda, Shinohara and Yaguchi, "Functional programs as compressed data" (Higher-Order and Symbolic Computation 25(1), 2012): tree data (strings as linear trees) are compressed as λ-terms that generate them. Extracting a common pattern is an inverse β-reduction step: a context shared by two subterms becomes a λ-abstraction, and its uses become applications. The authors present this as a higher-order extension of grammar-based compression; patterns may have higher-order types (contexts that take contexts as arguments), which first-order grammars cannot share. As we read their experiments (Table 1, read through an automated extraction of the PDF; to be checked against the paper before it is quoted elsewhere), the higher-order patterns give a clear size gain only on a very repetitive string (a^4096: 89 against 28 in their size measure), while the authors themselves report "no clear evidence" of a gain on the other data (Thue-Morse and Fibonacci words, DNA, XML, sentences). They also call their algorithm "neither efficient nor complete".
+* Yaguchi, Kobayashi and Shinohara, "Efficient algorithm and coding for higher-order compression" (DCC 2014; IEICE report COMP2013-34): an efficient algorithm and bit coding with simply typed λ-terms, extracting the most frequent context up to a given size; the abstract says it finds patterns that grammar-based compression cannot.
+* Furuya and Kida (2017): repetitions appear in such terms as Church numerals C(n) ("apply f n times"); the paper shortens the numeral itself with a tetration-based decomposition. In its own experiment on a^n the method is at most as long as the binary expression in 5,187 of 10,000 cases, with an average ratio of 0.996, and worse beyond about n = 10,000.
+
+**How it maps onto the presheaf view.**
+
+| higher-order compression | this project |
+|---|---|
+| first-order pattern (grammar rule, shared subterm) | gluing, E1 |
+| context with a hole, λx.M | exponential object B^A, pattern with a hole, E2b |
+| filling a hole, application (λx.M) N | evaluation map ev: B^A × A → B |
+| simply typed λ-terms | internal language of a cartesian closed category; a presheaf topos is one, so its products and exponentials (E2a, E2b) are exactly what the typed terms express |
+| Church numeral C(n), iteration | repetition, fixpoint rules, E3 |
+
+**What follows for us.**
+1. The idea behind E2b and E3 is not new for strings and trees; what is ours is the step to graphs (where filling a hole needs an interface, not a single position), real files with controls, and pre-registered tests. The README and the deck should cite this line of work.
+2. Their experience parallels ours: higher-order patterns are expressive, but on most real data they did not make files clearly shorter. Our holes had subgraph fillers (4h) and holes in holes, Hom(A, B^C) (4j), and paid off only in synthetic worlds built for them; on real data they hardly ever paid (4h, 17). What our learner never proposes is a context that is passed on as an argument or iterated, which is where the extra power of their setting lies. Section 4b (`review-macros.md`) already named the program-synthesis relatives (DreamCoder, Stitch, Babble: λ-abstractions with holes, scored by compression); the higher-order compression line was missing there.
+3. The furthest-reaching consequence is for the attachment problem of section 21 (S2 failed by construction). Higher-order, a multiplexer is not "one slice plus a table" but a short program: for every output bit k, apply the slice to (select line i, data register i at position k), a map and a zip over the copy index. The input shift registers are themselves Church numerals (16 applications of one register stage). The attachment tables of `slicecoder.py` cannot express this; an attachment code that writes the table as a term over the copy index can. That is the next test: `docs/prereg-attach-programs.md`.
+4. Furuya and Kida's own problem, compacting the repetition count, is not our bottleneck: our copy counts are small (11 to 128) and already cost O(log n) bits through Elias gamma codes.
+
+Sources: arXiv 1706.10061; https://www.kb.is.s.u-tokyo.ac.jp/~koba/papers/hosc-fpcd.pdf; https://ken.ieice.org/ken/paper/201310184BgA/eng/; https://www.iss.is.tohoku.ac.jp/publications/2014-03-dcc/
