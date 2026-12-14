@@ -1,0 +1,1 @@
+cons (and (nand s0 a0) (nand s1 a1)) (cons (and (nand s0 (q a0)) (nand s1 (q a1))) nil)
