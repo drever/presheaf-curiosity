@@ -20,7 +20,7 @@ def tree(N, B, variant, rng):
     bits = []
     for k in range(B):
         sel = list(range(N))
-        if variant == 'shuffled' and k > 0: rng.shuffle(sel)
+        while variant == 'shuffled' and k > 0 and sel == list(range(N)): rng.shuffle(sel)   # pairing must change
         leaves = ['(nand s%d %s)' % (sel[i], stage(i, k)) for i in range(N)]
         if variant in ('permuted', 'shuffled') and k > 0: rng.shuffle(leaves)
         bits.append(andtree(leaves))
