@@ -937,7 +937,7 @@ Sources: arXiv 1706.10061; https://www.kb.is.s.u-tokyo.ac.jp/~koba/papers/hosc-f
 
 ## 23. Step 2: attachments as programs over the copy index (14 December 2026)
 
-Pre-registration `docs/prereg-attach-programs.md` (written as a draft before any code, frozen with the implementation decisions before any run on the listed circuits; debug runs on ladder mux2 and oc_des_area_opt with seed 9 only). `src/progcoder.py`, `src/attach_run.py`, `src/attach_agg.py`; results `results/attach_*_{0,1}.json`, `results/attach_agg.json`. Prompted by section 22: write each slot's attachments as a rule over the copy index k (`CONST`, position a·k + b of a register chain, (a·k + b)-th node of the slot's type, or the old table), with per-copy exception flags. Plain, table and program files are all coded in the new layout, with the classes chosen by section 21's coder, so only the attachment code differs; all 260 files (including section 21's coder as a reference) round-trip.
+Pre-registration `docs/prereg-attach-programs.md` (written as a draft before any code, frozen with the implementation decisions before any run on the listed circuits; debug runs on ladder mux2 and oc_des_area_opt with seed 9 only). `src/progcoder.py`, `src/attach_run.py`, `src/attach_agg.py`; results `results/attach_*_{0,1}.json`, `results/attach_agg.json`. Prompted by section 22: write each slot's attachments as a rule over the copy index k (`CONST`, position a·k + b of a register chain, (a·k + b)-th node of the slot's type, or the old table), with per-copy exception flags. Plain, table and program files are all coded in the new layout, with the classes chosen by section 21's coder, so only the attachment code differs; all 240 files (including section 21's coder as a reference) round-trip.
 
 **Diagnostic first, as pre-registered: alignment.** The encoder has to map every copy onto the representative so that the same slot means the same role. With slots coloured by chain number and shared decoder node, this worked for all 16 copies of mux4, but only for 3 of 15 copies of mux8, for copy 0 alone in mux16 and mux64, and for 26 of 64 copies in Quip mux8_64bit (52 of 128 in mux8_128bit). Where it failed, even the weaker refinements (chain number only, decoder node only) failed, and the copy fell back to its plain canonical order.
 
@@ -951,7 +951,7 @@ Pre-registration `docs/prereg-attach-programs.md` (written as a draft before any
 | ladder mux8 | 3 / 12 | 30.3%, 1,752 | 32.8%, 1,538 | 0.0 |
 | ladder mux16 | 1 / 15 | 37.1%, 4,368 | 42.3%, 3,379 | +0.5 |
 | ladder mux32 | 2 / 2 | 2.9%, 2,402 | 3.6%, 2,118 | 0.0 |
-| ladder mux64 | 1 / 10 | 23.6%, 15,807 | 23.3%, 16,108 | +0.1 / +0.2 |
+| ladder mux64 | 1 / 10 | 23.6%, 15,807 | 23.3%, 16,108 | +0.2 / +0.1 |
 | Quip mux8_64bit | 26 / 38 | 37.7%, 9,390 | 38.4%, 9,134 | +0.03 / +0.01 |
 | Quip mux8_128bit | 52 / 76 | 39.0%, 20,970 | 39.2%, 20,832 | +0.01 |
 | barrel16 / 32 / 64 (descriptive) | | 0.0-1.0% | 0.0-1.2% | 0.0-0.2 |
