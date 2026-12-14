@@ -1,6 +1,6 @@
 # Pre-registration (draft): attachments as programs over the copy index (chapter two, step 2)
 
-Written 14 December 2026, after lab notebook sections 21 and 22, **before any code for it exists**. Status: draft for review; it becomes binding when the code is written and this file is committed again with the line "frozen" and a date, before any run on the circuits below. Later changes go under "Amendments" with a date.
+Written 14 December 2026, after lab notebook sections 21 and 22, before any code for it existed. **Frozen 14 December 2026**, after the code was written and before any run on the circuits below; the decisions taken while writing it are listed under "Implementation, fixed at freezing". Debug runs used only ladder mux2 (not in the test set) and oc_des_area_opt, with seed 9. Later changes go under "Amendments" with a date.
 
 ## Question
 
@@ -29,14 +29,22 @@ As in section 21 (`docs/prereg-slices.md`, amendments 1 and 2): one cut on the i
 
 Saving = (plain bits − decomposed bits) / plain bits, as before. Attachment bits = the `copies` part of the file.
 
-* **A1 (programs see the multiplexer).** On the intact mux16 the attachment bits are at most 25% of the table code's (section 21: 4,302 bits, so at most 1,076).
+* **A1 (programs see the multiplexer).** On the intact mux16 the attachment bits (rules plus per-copy part) of the program code are at most 25% of those of the table code in the same file layout (section 21's coder: 4,302 bits, reported for reference).
 * **A2 (S2 revisited).** For mux16 and both Quip mux8 circuits, in both seeds: saving on the intact circuit exceeds saving on the shuffled circuit by at least 2 points.
 * **A3 (control).** Rewired: saving at most 2% everywhere, as before.
-* **A4 (no harm).** No circuit or graph gets a file more than 1% of its plain file longer than with the table code of section 21.
+* **A4 (no harm).** No circuit or graph gets a program file more than 1% of its plain file longer than its table file in the same layout.
 
 Reported before the verdicts, as a diagnostic of the implementation: in how many intact copies the refined alignment succeeded, and which rule each slot got. If alignment fails in most intact mux16 copies, A1 and A2 are reported as "not tested (alignment)", not as refuted.
 
 Expected by hand for mux16 (an estimate, not a threshold): 16 decoder slots as `CONST`, 16 data slots as `CHAIN`, the output register as `SEQ`, so the intact attachments shrink to a few hundred bits; in the shuffled graph the decoder slots no longer hold one node across copies and fall back to tables, a difference of the order of 3-5 points of the plain file. My prior: A1, A3 and A4 hold; A2 holds for mux16 and is less certain for the Quip circuits, whose slices come in 4 classes.
+
+## Implementation, fixed at freezing
+
+* `src/progcoder.py`, `src/attach_run.py NAME SEED`. Each graph is coded in progcoder's file layout three ways: **plain** (nothing factored), **table** (every slot `TABLE`, i.e. section 21's attachment code) and **program** (rules); savings and attachment bits in A1-A4 compare these three, so that only the attachment code differs. Section 21's own coder runs alongside as a reference.
+* The classes factored are the MDL choice of section 21's table coder on that graph, the same for table and program.
+* Layout differences against section 21, identical for all three files: residual edges (both ends not inside a factored piece) come first, per sink; the few remaining edges (between pieces) are a list with a count, so factored internal nodes carry no per-node in-degree.
+* Rules are chosen per slot by an estimate of their cost (parameter bits, adaptive flags, exceptions at about log2 of the type's node count), against an estimate of the table cost for that slot; the file length itself is exact. Candidates: the most frequent node (`CONST`), the four most-voted `CHAIN`/`SEQ` rules over the copies.
+* Alignment levels tried in order: slots refined by chain number and shared-node id (full), by chain number only, by shared-node id only, plain canonical labelling. A copy's level is reported.
 
 ## Not claimed
 
