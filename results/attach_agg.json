@@ -1,0 +1,42 @@
+{
+ "A1": {
+  "program_attach": 3379.0510969197994,
+  "table_attach": 4367.923789914136,
+  "ratio": 0.7736057814750069,
+  "holds": false
+ },
+ "A2": {
+  "diffs": {
+   "ladder_mux16_16bit s0": 0.5030272371007811,
+   "ladder_mux16_16bit s1": 0.5117406773372792,
+   "mux8_64bit s0": 0.027596693778825454,
+   "mux8_64bit s1": 0.00849564591007379,
+   "mux8_128bit s0": 0.012304296770821566,
+   "mux8_128bit s1": 0.012304296770821566
+  },
+  "holds": false
+ },
+ "A3": {
+  "rewired": {
+   "ladder_mux4_16bit s0": 0.0,
+   "ladder_mux4_16bit s1": 0.0,
+   "ladder_mux8_16bit s0": 0.0,
+   "ladder_mux8_16bit s1": 0.0,
+   "ladder_mux16_16bit s0": 0.0,
+   "ladder_mux16_16bit s1": 0.0,
+   "ladder_mux32_16bit s0": 0.0,
+   "ladder_mux32_16bit s1": 0.0,
+   "ladder_mux64_16bit s0": 0.0,
+   "ladder_mux64_16bit s1": 0.0,
+   "mux8_64bit s0": 0.0,
+   "mux8_64bit s1": 0.0,
+   "mux8_128bit s0": -3.2912346977217286,
+   "mux8_128bit s1": -6.066659943385325
+  },
+  "holds": true
+ },
+ "A4": {
+  "worst": 0.48864487523536576,
+  "holds": true
+ }
+}

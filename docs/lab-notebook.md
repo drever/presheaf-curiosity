@@ -934,3 +934,37 @@ No new measurement. Prompted by Furuya and Kida, "Compaction of Church numerals 
 4. Furuya and Kida's own problem, compacting the repetition count, is not our bottleneck: our copy counts are small (11 to 128) and already cost O(log n) bits through Elias gamma codes.
 
 Sources: arXiv 1706.10061; https://www.kb.is.s.u-tokyo.ac.jp/~koba/papers/hosc-fpcd.pdf; https://ken.ieice.org/ken/paper/201310184BgA/eng/; https://www.iss.is.tohoku.ac.jp/publications/2014-03-dcc/
+
+## 23. Step 2: attachments as programs over the copy index (14 December 2026)
+
+Pre-registration `docs/prereg-attach-programs.md` (written as a draft before any code, frozen with the implementation decisions before any run on the listed circuits; debug runs on ladder mux2 and oc_des_area_opt with seed 9 only). `src/progcoder.py`, `src/attach_run.py`, `src/attach_agg.py`; results `results/attach_*_{0,1}.json`, `results/attach_agg.json`. Prompted by section 22: write each slot's attachments as a rule over the copy index k (`CONST`, position a·k + b of a register chain, (a·k + b)-th node of the slot's type, or the old table), with per-copy exception flags. Plain, table and program files are all coded in the new layout, with the classes chosen by section 21's coder, so only the attachment code differs; all 260 files (including section 21's coder as a reference) round-trip.
+
+**Diagnostic first, as pre-registered: alignment.** The encoder has to map every copy onto the representative so that the same slot means the same role. With slots coloured by chain number and shared decoder node, this worked for all 16 copies of mux4, but only for 3 of 15 copies of mux8, for copy 0 alone in mux16 and mux64, and for 26 of 64 copies in Quip mux8_64bit (52 of 128 in mux8_128bit). Where it failed, even the weaker refinements (chain number only, decoder node only) failed, and the copy fell back to its plain canonical order.
+
+**What the failure means.** In the synthesised netlists the copies are isomorphic as graphs (section 20: the exclusive parts of all 16 mux16 slices have one shape), but no isomorphism maps one slice onto another while keeping "data register of input i" on the same slot as in copy 0. Synthesis has placed the inputs at different leaves of each bit's AND tree. So "slice applied to (select line i, data register i)" holds for the function, not for the netlist: the pairing a program over k would express is not uniform across copies, and section 20's finding that whole cones of mux16 all differ is the same fact seen from the decoder side.
+
+**Results (savings against the plain file in the same layout; intact numbers do not depend on the seed).**
+
+| circuit | alignment (full / plain) | table: saving, attachment bits | program: saving, attachment bits | intact minus shuffled (program) |
+|---|---|---|---|---|
+| ladder mux4 | 16 / 0 | 29.4%, 841 | 39.5%, 424 | 0.0 points |
+| ladder mux8 | 3 / 12 | 30.3%, 1,752 | 32.8%, 1,538 | 0.0 |
+| ladder mux16 | 1 / 15 | 37.1%, 4,368 | 42.3%, 3,379 | +0.5 |
+| ladder mux32 | 2 / 2 | 2.9%, 2,402 | 3.6%, 2,118 | 0.0 |
+| ladder mux64 | 1 / 10 | 23.6%, 15,807 | 23.3%, 16,108 | +0.1 / +0.2 |
+| Quip mux8_64bit | 26 / 38 | 37.7%, 9,390 | 38.4%, 9,134 | +0.03 / +0.01 |
+| Quip mux8_128bit | 52 / 76 | 39.0%, 20,970 | 39.2%, 20,832 | +0.01 |
+| barrel16 / 32 / 64 (descriptive) | | 0.0-1.0% | 0.0-1.2% | 0.0-0.2 |
+
+Rewired controls: 0.0% everywhere except Quip mux8_128bit, where factoring the classes that section 21's coder chose makes the new-layout file 3.3% / 6.0% *longer* than plain, for table and program alike (a weakness of borrowing the class choice, not of the rules).
+
+**Verdicts.**
+* **A1 and A2 for mux16: not tested (alignment)**, as the pre-registration says for this case: only copy 0 aligned. Formally the numbers would be A1 77% (threshold 25%) and A2 +0.5 points (threshold 2).
+* **A2 for the Quip mux8 circuits fails** with partial alignment (+0.01 to +0.03 points).
+* **A3 holds** (rewired at most 0.0%; the two negative values are below the threshold).
+* **A4 holds** (worst case: the program file 0.49% of the plain file longer than the table file, mux64).
+
+**Reading.**
+1. The rules do find regularity: data and output registers are cheaper as positions in a chain or in a sequence (mux4: attachments halved; mux16: −23%). This gain is the same on the intact and the shuffled circuit, so it comes from the registers, not from the select-line pairing.
+2. The select-line pairing is not visible because the netlist does not contain it uniformly: synthesis wires each bit's tree differently. A program over the copy index can only see a pairing that the copies share up to isomorphism; here they do not. To see it one would have to code the function (or a normalised netlist) rather than the structure Yosys and ABC produced, which leaves graph compression.
+3. Together with sections 20 and 21: the slice interiors are a real, controlled product; the way the copies hook onto the decoder is, in these netlists, close to arbitrary per bit. Kardashev's control and the program code agree on this.

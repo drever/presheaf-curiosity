@@ -1,0 +1,227 @@
+{
+ "name": "barrel16",
+ "seed": 1,
+ "edges": 1613,
+ "pieces": 16,
+ "shuffle_stats": {
+  "groups": 64,
+  "nodes_in_groups_of_2_or_more": 432,
+  "edges_changed": 388
+ },
+ "intact": {
+  "plain": {
+   "bits": 18561.40323418253,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 18167.40323418253,
+    "classes": 1.0,
+    "rules": 0,
+    "copies": 0,
+    "edges": 3.0
+   },
+   "alignment": {},
+   "rules": {},
+   "verified": true
+  },
+  "table": {
+   "bits": 18375.17881114439,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 16690.927639623496,
+    "classes": 708.709880313665,
+    "rules": 60.0,
+    "copies": 522.5412912072279,
+    "edges": 3.0
+   },
+   "alignment": {
+    "full": 1,
+    "chain": 1
+   },
+   "rules": {
+    "TABLE": 30
+   },
+   "verified": true,
+   "saving_share": 0.010032884943482659,
+   "attach_bits": 582.5412912072279
+  },
+  "program": {
+   "bits": 18336.269918064583,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 16690.927639623496,
+    "classes": 708.709880313665,
+    "rules": 97.12308308052889,
+    "copies": 446.5093150468929,
+    "edges": 3.0
+   },
+   "alignment": {
+    "full": 1,
+    "chain": 1
+   },
+   "rules": {
+    "TABLE": 26,
+    "SEQ": 4
+   },
+   "verified": true,
+   "saving_share": 0.012129110783140721,
+   "attach_bits": 543.6323981274218
+  },
+  "table21": {
+   "bits": 18523.55857361795,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "classes": 708.7098803137455,
+    "copies": 519.4823975181907,
+    "edges": 16905.366295786014
+   },
+   "verified": true
+  },
+  "factored_classes": 1,
+  "copies": 2,
+  "seconds": 0
+ },
+ "shuffled": {
+  "plain": {
+   "bits": 18561.40323418253,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 18167.40323418253,
+    "classes": 1.0,
+    "rules": 0,
+    "copies": 0,
+    "edges": 3.0
+   },
+   "alignment": {},
+   "rules": {},
+   "verified": true
+  },
+  "table": {
+   "bits": 18372.986166066446,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 16690.927639623496,
+    "classes": 708.709880313665,
+    "rules": 60.0,
+    "copies": 520.348646129285,
+    "edges": 3.0
+   },
+   "alignment": {
+    "full": 1,
+    "chain": 1
+   },
+   "rules": {
+    "TABLE": 30
+   },
+   "verified": true,
+   "saving_share": 0.010151014216915225,
+   "attach_bits": 580.348646129285
+  },
+  "program": {
+   "bits": 18372.986166066446,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 16690.927639623496,
+    "classes": 708.709880313665,
+    "rules": 60.0,
+    "copies": 520.348646129285,
+    "edges": 3.0
+   },
+   "alignment": {
+    "full": 1,
+    "chain": 1
+   },
+   "rules": {
+    "TABLE": 30
+   },
+   "verified": true,
+   "saving_share": 0.010151014216915225,
+   "attach_bits": 580.348646129285
+  },
+  "table21": {
+   "bits": 18523.617467307005,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "classes": 708.7098803137455,
+    "copies": 519.5412912072445,
+    "edges": 16905.366295786014
+   },
+   "verified": true
+  },
+  "factored_classes": 1,
+  "copies": 2,
+  "seconds": 0
+ },
+ "rewired": {
+  "plain": {
+   "bits": 18561.40323418253,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 18167.40323418253,
+    "classes": 1.0,
+    "rules": 0,
+    "copies": 0,
+    "edges": 3.0
+   },
+   "alignment": {},
+   "rules": {},
+   "verified": true
+  },
+  "table": {
+   "bits": 18561.40323418253,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 18167.40323418253,
+    "classes": 1.0,
+    "rules": 0,
+    "copies": 0,
+    "edges": 3.0
+   },
+   "alignment": {},
+   "rules": {},
+   "verified": true,
+   "saving_share": 0.0,
+   "attach_bits": 0
+  },
+  "program": {
+   "bits": 18561.40323418253,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "residual": 18167.40323418253,
+    "classes": 1.0,
+    "rules": 0,
+    "copies": 0,
+    "edges": 3.0
+   },
+   "alignment": {},
+   "rules": {},
+   "verified": true,
+   "saving_share": 0.0,
+   "attach_bits": 0
+  },
+  "table21": {
+   "bits": 18558.40323418253,
+   "parts": {
+    "header": 325.0,
+    "numbering": 65.0,
+    "classes": 1.0,
+    "copies": 0.0,
+    "edges": 18167.40323418253
+   },
+   "verified": true
+  },
+  "factored_classes": 0,
+  "copies": 0,
+  "seconds": 0
+ }
+}
